@@ -7,7 +7,7 @@
 // `@mars.Server::<method>(...)` in `build_app()`.
 
 ///|
-async fn handle_health(ctx : @mars.Context) -> Unit raise Error {
+fn handle_health(ctx : @mars.Context) -> Unit {
   ctx.json(
     Json::object({
       "ok": Json::boolean(true),
@@ -17,15 +17,15 @@ async fn handle_health(ctx : @mars.Context) -> Unit raise Error {
 }
 
 ///|
-async fn handle_root(ctx : @mars.Context) -> Unit raise Error {
+fn handle_root(ctx : @mars.Context) -> Unit {
   ctx.text("cf-mbt-app is alive\n")
 }
 
 ///|
 fn build_app() -> @mars.Server {
   let app = @mars.Server::new()
-  app.get("/", @mars.handler(handle_root))
-  app.get("/health", @mars.handler(handle_health))
+  app.get("/", @mars.handler(fn(ctx) { handle_root(ctx) }))
+  app.get("/health", @mars.handler(fn(ctx) { handle_health(ctx) }))
   app
 }
 

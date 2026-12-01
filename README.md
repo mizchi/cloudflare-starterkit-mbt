@@ -43,7 +43,7 @@ cd my-app
 
 # 2. Install dependencies
 pnpm install
-moon install
+moon update
 
 # 3. Allow direnv + install git hooks (pkf wires pre-push secret scan)
 direnv allow
@@ -77,9 +77,9 @@ After this, push to `main` deploys staging automatically, and `git push origin m
 Replace `cf-mbt-app` everywhere with your own name. Files to touch:
 
 - `package.json` (`name`, `description`)
-- `moon.mod.json` (`name`, `description`, `repository`)
+- `moon.mod` (`name`, `description`, `repository`)
 - `wrangler.jsonc` (`name`, all D1/R2 binding names, `vars.OTEL_SERVICE_NAME`, `vars.UTELS_PROJECT_ID`)
-- `src/worker.ts` (moon-output import path uses the moon package name; rename in lockstep with `moon.mod.json`)
+- `src/worker.ts` uses the MoonBit package name in its generated JavaScript import. Update the import when renaming the module in `moon.mod`.
 - `src/telemetry-runtime.ts` (`DEFAULT_SERVICE_NAME`, `SCOPE.name`)
 - `infra/pulumi/*` (resource names, the `cf-mbt-app` strings, Pulumi project name)
 - `.github/workflows/deploy.yml` (the `cf-mbt-app` strings in env / smoke base / migrations DB list)
