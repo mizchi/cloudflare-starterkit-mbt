@@ -106,16 +106,13 @@ jobs:
       - name: Cache MoonBit packages
         uses: actions/cache@v4
         with:
-          path: ~/.moon
-          key: ${{ runner.os }}-moon-${{ hashFiles('moon.mod.json') }}
+          path: ~/.moon/registry
+          key: ${{ runner.os }}-moon-registry-${{ hashFiles('moon.mod') }}
           restore-keys: |
-            ${{ runner.os }}-moon-
+            ${{ runner.os }}-moon-registry-
 
       - name: Update MoonBit package index
         run: moon update
-
-      - name: Install MoonBit dependencies
-        run: moon install
 
       - name: Resolve environment flags
         id: env

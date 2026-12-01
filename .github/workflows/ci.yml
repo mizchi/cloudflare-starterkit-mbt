@@ -33,12 +33,12 @@ jobs:
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
         with:
-          path: ~/.moon
-          key: ${{ runner.os }}-moon-${{ hashFiles('moon.mod.json') }}
+          path: ~/.moon/registry
+          key: ${{ runner.os }}-moon-registry-${{ hashFiles('moon.mod') }}
           restore-keys: |
-            ${{ runner.os }}-moon-
+            ${{ runner.os }}-moon-registry-
       - run: moon update
-      - run: moon install
+      - run: moon fmt --check
       - name: secretlint
         # Same scan the pre-push hook runs locally; CI catches anything
         # that snuck through `--no-verify`. Scans every tracked file
@@ -51,3 +51,16 @@ jobs:
         run: pnpm run check
       - name: build worker bundle
         run: pnpm run build
+      - name: Smoke test the local Worker
+        env:
+          SMOKE_BASE_URL: http://127.0.0.1:8787
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          pnpm exec wrangler dev --ip 127.0.0.1 --port 8787 --var OTEL_SDK_DISABLED:true --var UTELS_DISABLED:true > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+          worker_pid=$!
+          trap 'kill "$worker_pid" 2>/dev/null || true' EXIT
+          if ! curl --silent --show-error --fail --retry 12 --retry-delay 1 --retry-connrefused --max-time 3 "$SMOKE_BASE_URL/health" > /dev/null; then
+            cat "$RUNNER_TEMP/wrangler.log"
+            exit 1
+          fi
+          pnpm run smoke

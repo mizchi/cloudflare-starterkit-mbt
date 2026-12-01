@@ -1,0 +1,7 @@
+import {
+  "mizchi/mars",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "js"

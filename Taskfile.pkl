@@ -24,7 +24,8 @@ local build: Task = new {
     "src/**/*.mbt"
     "src/**/*.mjs"
     "scripts/**/*.mjs"
-    "moon.mod.json"
+    "moon.mod"
+    "src/**/moon.pkg"
     "package.json"
     "pnpm-lock.yaml"
   }
@@ -39,7 +40,8 @@ local check: Task = new {
   cmd = "pnpm run check"
   inputs {
     "src/**/*.mbt"
-    "moon.mod.json"
+    "moon.mod"
+    "src/**/moon.pkg"
   }
   cache = false
 }
