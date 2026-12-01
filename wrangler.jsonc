@@ -16,13 +16,13 @@
 	},
 	"vars": {
 		"OTEL_SERVICE_NAME": "cf-mbt-app",
-		"OTEL_SERVICE_VERSION": "0.1.0",
+		"OTEL_SERVICE_VERSION": "0.1.1",
 		"DEPLOY_ENV": "production",
 		// Optional: utels error tracking. Leave UTELS_INGEST_TOKEN unset
 		// (or set UTELS_DISABLED=true) to skip. See docs/telemetry.md.
 		"UTELS_ENDPOINT": "https://utels.dev/__utels?v=1",
 		"UTELS_PROJECT_ID": "cf-mbt-app-prod",
-		"UTELS_RELEASE": "0.1.0"
+		"UTELS_RELEASE": "0.1.1"
 	},
 	"d1_databases": [
 		{
@@ -57,11 +57,11 @@
 			},
 			"vars": {
 				"OTEL_SERVICE_NAME": "cf-mbt-app-staging",
-				"OTEL_SERVICE_VERSION": "0.1.0",
+				"OTEL_SERVICE_VERSION": "0.1.1",
 				"DEPLOY_ENV": "staging",
 				"UTELS_ENDPOINT": "https://utels.dev/__utels?v=1",
 				"UTELS_PROJECT_ID": "cf-mbt-app-staging",
-				"UTELS_RELEASE": "0.1.0-staging"
+				"UTELS_RELEASE": "0.1.1-staging"
 			},
 			"d1_databases": [
 				{

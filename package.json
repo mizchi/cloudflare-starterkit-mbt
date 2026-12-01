@@ -1,6 +1,6 @@
 {
   "name": "@mizchi/cloudflare-starterkit-mbt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Starter kit for Cloudflare Workers in MoonBit with D1 + sqlc + Pulumi + CI/CD",
